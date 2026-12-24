@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=morfDesktop
+Comment=Commande des objets connectés de la maison
+Exec=/usr/bin/morfdesktop
+Terminal=false
+Categories=Utility;
