@@ -3,6 +3,12 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [semantic versioning](https://semver.org/).
 
+## [0.3.3] - 2026-12-25
+
+### Fixed
+
+- `build-apk.sh` no longer fails when two clones of the repository are built on the same machine.
+
 ## [0.3.2] - 2026-12-25
 
 ### Changed
