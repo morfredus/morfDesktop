@@ -13,10 +13,28 @@ Pane {
 
     Material.background: "#1e293b"
     Material.elevation: 2
-    opacity: device.reachable ? 1 : 0.55
 
-    ColumnLayout {
-        anchors.fill: parent
+    // Etat d'un capteur ou d'une camera en une pastille. Rouge : alarme ou plus de
+    // nouvelles (on ne surveille plus rien) ; orange : a entretenir ; vert : tout va bien.
+    readonly property bool watched: has("sensor") || has("camera")
+    readonly property string health: {
+        if (state_.alarm === true) return qsTr("ALARME")
+        if (!device.reachable) return qsTr("Hors ligne")
+        if (state_.fault === true) return qsTr("Défaut")
+        if (state_.end_of_life === true) return qsTr("À remplacer")
+        if (state_.battery_low === true) return qsTr("Pile faible")
+        if (state_.muted === true) return qsTr("Sirène coupée")
+        return qsTr("En ligne, tout va bien")
+    }
+    readonly property color healthColor: state_.alarm === true || !device.reachable ? "#ef4444"
+        : state_.fault === true || state_.end_of_life === true || state_.battery_low === true
+          || state_.muted === true ? "#f59e0b" : "#22c55e"
+    // Carte hors ligne attenuee, sauf capteur : sa pastille rouge doit rester lisible.
+    opacity: device.reachable || watched ? 1 : 0.55
+
+    // Le contenu donne sa hauteur a la carte : une sonde reste basse, une lampe
+    // couleur ou une camera prend la place de ses commandes.
+    contentItem: ColumnLayout {
         spacing: 2
 
         RowLayout {
@@ -34,6 +52,19 @@ Pane {
                 checked: card.state_.on === true
                 Accessible.name: card.device.name || ""
                 onToggled: card.send("switch", checked)
+            }
+        }
+        RowLayout {
+            visible: card.watched
+            spacing: 8
+            Rectangle {
+                width: 14; height: 14; radius: 7
+                color: card.healthColor
+            }
+            Label {
+                text: card.health
+                font.bold: card.state_.alarm === true
+                font.pixelSize: card.state_.alarm === true ? 22 : 14
             }
         }
         Label {
@@ -112,6 +143,26 @@ Pane {
             }
             Button { text: qsTr("Auto"); onClicked: card.send("thermostat", null) }
         }
-        Item { Layout.fillHeight: true }
+        // Derniere vignette d'une camera. L'adresse est signee et peut changer a chaque lecture :
+        // ne recharger que lorsque l'image elle-meme est plus recente.
+        Image {
+            visible: card.has("camera") && source != ""
+            Layout.fillWidth: true
+            // Toute la largeur, hauteur selon les proportions de l'image.
+            Layout.preferredHeight: implicitWidth > 0 ? width * implicitHeight / implicitWidth : 0
+            fillMode: Image.PreserveAspectFit
+            asynchronous: true
+            property var stamp: card.state_.image_time
+            function load() { source = card.state_.image || "" }
+            onStampChanged: load()
+            Component.onCompleted: load()
+            Accessible.name: qsTr("Dernière image de %1").arg(card.device.name || "")
+        }
+        Label {
+            visible: card.has("camera") && card.state_.motion_count !== undefined
+            text: qsTr("Mouvements sur 24 h : %1").arg(card.state_.motion_count)
+                  + (card.state_.battery_percent !== undefined
+                     ? "  \u00b7  " + qsTr("batterie %1 %").arg(card.state_.battery_percent) : "")
+        }
     }
 }

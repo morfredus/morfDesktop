@@ -3,5 +3,6 @@ Type=Application
 Name=morfDesktop
 Comment=Commande des objets connectés de la maison
 Exec=/usr/bin/morfdesktop
+Icon=morfdesktop
 Terminal=false
 Categories=Utility;

@@ -24,6 +24,7 @@ VersionInfoVersion={#AppVersionNum}
 DefaultDirName={autopf}\morfDesktop
 DefaultGroupName=morfDesktop
 AllowNoIcons=yes
+SetupIconFile=..\resources\morfdesktop.ico
 UninstallDisplayIcon={app}\morfDesktop.exe
 OutputBaseFilename=morfDesktop-{#AppVersion}-win64-setup
 Compression=lzma2

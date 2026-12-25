@@ -153,6 +153,9 @@ sed "s|^Exec=.*|Exec=/usr/bin/$CMD|" "$SCRIPT_DIR/$CMD.desktop" \
     > "$PKGDIR/usr/share/applications/$CMD.desktop"
 chmod 644 "$PKGDIR/usr/share/applications/$CMD.desktop"
 
+install -Dm644 "$ROOT/resources/$CMD.png" \
+    "$PKGDIR/usr/share/icons/hicolor/256x256/apps/$CMD.png"
+
 install -d "$PKGDIR/usr/share/doc/$CMD"
 cat > "$PKGDIR/usr/share/doc/$CMD/copyright" <<EOF
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/

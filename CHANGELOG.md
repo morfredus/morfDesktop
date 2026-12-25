@@ -3,6 +3,52 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [semantic versioning](https://semver.org/).
 
+## [0.3.2] - 2026-12-25
+
+### Changed
+
+- Documentation: what the cards and status dots show, Android in the platforms, new screenshots
+  taken with demonstration data.
+
+## [0.3.1] - 2026-12-25
+
+### Changed
+
+- Sensor and camera cards carry a status dot: green (online, all good), orange (low battery,
+  fault, end of life, muted) or red (alarm or offline).
+
+## [0.3.0] - 2026-12-25
+
+### Added
+
+- An application logo, used on Android, Windows and Linux.
+- Detector cards show the alarm state and a low battery warning.
+
+### Changed
+
+- Each card is as tall as what it shows; camera thumbnails take the full card width.
+
+## [0.2.1] - 2026-12-25
+
+### Added
+
+- Camera cards show the latest thumbnail, the motion count and the battery level.
+
+### Fixed
+
+- The Android package ships OpenSSL, without which HTTPS thumbnails could not load.
+
+## [0.2.0] - 2026-12-25
+
+### Added
+
+- Android package (arm64, Android 9 and later), built in WSL with `scripts/android/setup-wsl.sh`
+  and `scripts/android/build-apk.sh`. Tried on a Pixel 3 XL.
+
+### Fixed
+
+- The buttons of the settings dialog are in French.
+
 ## [0.1.0] - 2026-12-24
 
 ### Added

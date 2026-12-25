@@ -48,28 +48,33 @@ ApplicationWindow {
         width: parent.width - 48
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.Wrap
-        visible: grid.count === 0
+        visible: cards.count === 0
         text: backend.connected ? qsTr("Aucun équipement dans cette pièce.") : backend.status
     }
 
-    GridView {
-        id: grid
+    // Flow plutot que grille : chaque carte a la hauteur de son contenu.
+    // ponytail: toutes les cartes sont creees ; une vue virtualisee s'il y en a des centaines.
+    Flickable {
+        id: scroller
         anchors.fill: parent
         anchors.margins: 8
         anchors.bottomMargin: banner.visible ? banner.height : 8
         clip: true
-        readonly property int columns: Math.max(1, Math.floor(width / 340))
-        cellWidth: width / columns
-        cellHeight: 310
-        model: backend.devices
-        delegate: Item {
-            required property var device
-            width: grid.cellWidth
-            height: grid.cellHeight
-            DeviceCard {
-                anchors.fill: parent
-                anchors.margins: 6
-                device: parent.device
+        contentWidth: width
+        contentHeight: flow.height
+        ScrollBar.vertical: ScrollBar {}
+        Flow {
+            id: flow
+            width: scroller.width
+            spacing: 10
+            readonly property int columns: Math.max(1, Math.floor(width / 340))
+            Repeater {
+                id: cards
+                model: backend.devices
+                delegate: DeviceCard {
+                    required device
+                    width: (flow.width - (flow.columns - 1) * flow.spacing) / flow.columns
+                }
             }
         }
     }
@@ -80,7 +85,7 @@ ApplicationWindow {
         width: parent.width
         padding: 10
         wrapMode: Text.Wrap
-        visible: backend.status !== "" && grid.count > 0
+        visible: backend.status !== "" && cards.count > 0
         text: backend.status
         color: "#f87171"
         background: Rectangle { color: "#450a0a" }
@@ -91,7 +96,19 @@ ApplicationWindow {
         anchors.centerIn: parent
         width: Math.min(parent.width - 32, 380)
         title: qsTr("Réglages")
-        standardButtons: Dialog.Ok | Dialog.Cancel
+        // Boutons ecrits ici : les boutons standards de Qt restent en anglais sans traduction.
+        footer: DialogButtonBox {
+            Button {
+                flat: true
+                text: qsTr("Annuler")
+                DialogButtonBox.buttonRole: DialogButtonBox.RejectRole
+            }
+            Button {
+                flat: true
+                text: qsTr("OK")
+                DialogButtonBox.buttonRole: DialogButtonBox.AcceptRole
+            }
+        }
         onOpened: address.text = backend.address
         onAccepted: backend.address = address.text
         ColumnLayout {

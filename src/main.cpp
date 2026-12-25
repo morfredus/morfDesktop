@@ -9,6 +9,7 @@
 
 #include <QCommandLineParser>
 #include <QGuiApplication>
+#include <QIcon>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QQuickWindow>
@@ -20,6 +21,8 @@ int main(int argc, char** argv) {
     app.setOrganizationName(QStringLiteral("morfredus"));
     app.setApplicationName(QStringLiteral("morfDesktop"));
     app.setApplicationVersion(QStringLiteral(MORFDESKTOP_VERSION));
+    app.setWindowIcon(QIcon(QStringLiteral(":/morfdesktop.png")));
+    app.setDesktopFileName(QStringLiteral("morfdesktop"));
     QQuickStyle::setStyle(QStringLiteral("Material"));
 
     QCommandLineParser parser;

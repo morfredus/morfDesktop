@@ -2,10 +2,10 @@
 
 *Read in another language: **English** (this document) · [Français](README.fr.md).*
 
-[![Version](https://img.shields.io/badge/version-0.1.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.3.2-blue)](CHANGELOG.md)
 ![C++](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus)
 ![Qt](https://img.shields.io/badge/Qt-6%20Quick-41CD52?logo=qt)
-![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-lightgrey)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Android-lightgrey)
 ![License](https://img.shields.io/badge/License-GPL--3.0--only-blue)
 
 **morfDesktop controls the connected objects of the home from a terminal set in a room.**
@@ -13,7 +13,24 @@
 It knows no vendor: everything goes through the morfIoT service, discovered on the local network
 by its `iot_control` capability.
 
-<img src="docs/terminal.png" alt="morfDesktop: a LED strip, a heater and a plug" width="260" />
+<img src="docs/terminal.png" alt="morfDesktop: a LED strip, a heater and a plug" width="260" /> <img src="docs/terminal-capteurs.png" alt="morfDesktop: detectors with their status dot and a camera" width="260" />
+
+*Screenshots taken with demonstration data. The interface is in French.*
+
+## What the cards show
+
+Each card only offers what the device can do, and is as tall as its content: switch, brightness,
+white and colour of a lamp, heating setpoint, temperature and humidity of a probe, latest image,
+motion count and battery of a camera.
+
+Sensors and cameras carry a status dot:
+
+| Dot | Meaning |
+|---|---|
+| green | online, all good |
+| orange | low battery, fault, end of life or muted siren |
+| red | alarm, or offline |
+
 
 ## Use
 
@@ -34,10 +51,22 @@ cmake --build --preset mingw
 ctest --test-dir build-mingw
 ```
 
+## Android
+
+The APK (arm64, Android 9 and later) is built on Ubuntu, WSL included:
+
+```bash
+sudo apt install openjdk-17-jdk-headless python3-venv ninja-build cmake unzip
+bash scripts/android/setup-wsl.sh     # once, about 5 GB
+bash scripts/android/build-apk.sh     # produces ~/android/morfDesktop.apk
+```
+
+Enable USB debugging on the phone, then install with `adb install -r morfDesktop.apk`. For a
+terminal left on its charger, the developer option "Stay awake" keeps the screen on.
+
 ## Limits
 
-- No Android package yet: nothing in the code is desktop-only, but the Android toolchain is still
-  to be set up.
+- The Android package is not part of the releases: build it yourself, it is signed with a test key.
 - Devices are configured in the morfIoT administration page, not here.
 
 ## License
