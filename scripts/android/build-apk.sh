@@ -5,14 +5,17 @@ set -euo pipefail
 B="${MORF_ANDROID:-$HOME/android}"
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 OUT="${1:-$B/morfDesktop.apk}"
+# Un dossier de compilation par emplacement des sources : CMake refuse de reutiliser celui
+# d'un autre clone (deux copies du depot sur la meme machine).
+BUILD="$B/build-morfdesktop-$(printf %s "$SRC" | cksum | cut -d' ' -f1)"
 export JAVA_HOME="${JAVA_HOME:-/usr/lib/jvm/java-17-openjdk-amd64}"
 
-"$B/Qt/6.8.3/android_arm64_v8a/bin/qt-cmake" -G Ninja -S "$SRC" -B "$B/build-morfdesktop" \
+"$B/Qt/6.8.3/android_arm64_v8a/bin/qt-cmake" -G Ninja -S "$SRC" -B "$BUILD" \
     -DQT_HOST_PATH="$B/Qt/6.8.3/gcc_64" -DANDROID_SDK_ROOT="$B/sdk" \
     -DANDROID_NDK_ROOT="$B/sdk/ndk/26.1.10909125" -DCMAKE_BUILD_TYPE=Release \
     -DMORF_OPENSSL_DIR="$B/openssl"
-cmake --build "$B/build-morfdesktop" --target apk
-UNSIGNED="$(find "$B/build-morfdesktop" -name "*-unsigned.apk" | head -1)"
+cmake --build "$BUILD" --target apk
+UNSIGNED="$(find "$BUILD" -name "*-unsigned.apk" | head -1)"
 
 # Cle de TEST, creee une fois et gardee : Android exige la meme pour les mises a jour.
 # Son mot de passe est la convention publique des cles de debug, pas un secret.
