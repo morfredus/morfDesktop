@@ -72,6 +72,14 @@ int main(int argc, char** argv) {
     CHECK(posted.startsWith("POST /api/v1/devices/salon.lampe/commands"));
     CHECK(posted.contains(R"({"capability":"switch","value":true})"));
 
+    // Adresse retenue au lancement suivant, et remplacee par la premiere annonce entendue.
+    {
+        Backend again(0);
+        CHECK(again.baseUrl() == backend.baseUrl());
+        again.onHeartbeat(beat + R"(["iot_control"]})", "127.0.0.2");
+        CHECK(again.baseUrl() == "http://127.0.0.2:" + QString::number(server.serverPort()));
+    }
+
     backend.setAddress("monserveur");
     CHECK(backend.baseUrl() == "http://monserveur:8796");
     std::printf("backend: OK\n");

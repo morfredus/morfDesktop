@@ -120,6 +120,24 @@ Pane {
             }
         }
 
+        // Scenes en liste deroulante : la carte garde sa taille. La cle texte evite de
+        // reconstruire la liste, et de la refermer sous le doigt, a chaque relecture.
+        ComboBox {
+            visible: card.has("scene")
+            Layout.fillWidth: true
+            readonly property string scenes: JSON.stringify(card.state_.scenes || [])
+            model: JSON.parse(scenes)
+            textRole: "name"
+            currentIndex: -1
+            onModelChanged: currentIndex = -1
+            displayText: qsTr("Choisir une scène")
+            Accessible.name: qsTr("Scène de %1").arg(card.device.name || "")
+            onActivated: index => {
+                card.send("scene", model[index].id)
+                currentIndex = -1
+            }
+        }
+
         Label {
             visible: card.state_.temperature !== undefined
             text: Number(card.state_.temperature).toFixed(1) + " \u00b0C"

@@ -1,6 +1,7 @@
 #!/bin/bash
-# build-apk.sh [fichier.apk] - APK arm64 de morfDesktop, signe avec une cle de test.
-# Sous Ubuntu (WSL), apres setup-wsl.sh.
+# build-apk.sh [fichier.apk] - APK arm64 de morfDesktop.
+# Sous Ubuntu (WSL ou CI), apres setup-wsl.sh. Signe avec la cle MORF_KEYSTORE (mot de passe
+# dans MORF_KEYSTORE_PASS) si elle est donnee, sinon avec une cle de test locale.
 set -euo pipefail
 B="${MORF_ANDROID:-$HOME/android}"
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -16,6 +17,15 @@ export JAVA_HOME="${JAVA_HOME:-/usr/lib/jvm/java-17-openjdk-amd64}"
     -DMORF_OPENSSL_DIR="$B/openssl"
 cmake --build "$BUILD" --target apk
 UNSIGNED="$(find "$BUILD" -name "*-unsigned.apk" | head -1)"
+
+if [ -n "${MORF_KEYSTORE:-}" ]; then
+    export MORF_KEYSTORE_PASS
+    "$B/sdk/build-tools/34.0.0/apksigner" sign --ks "$MORF_KEYSTORE" \
+        --ks-pass env:MORF_KEYSTORE_PASS --out "$OUT" "$UNSIGNED"
+    rm -f "$OUT.idsig"
+    echo "APK : $OUT"
+    exit 0
+fi
 
 # Cle de TEST, creee une fois et gardee : Android exige la meme pour les mises a jour.
 # Son mot de passe est la convention publique des cles de debug, pas un secret.

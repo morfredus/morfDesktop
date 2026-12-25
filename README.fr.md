@@ -2,7 +2,7 @@
 
 *Lire dans une autre langue : [English](README.md) · **Français** (ce document).*
 
-[![Version](https://img.shields.io/badge/version-0.3.3-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.4.0-blue)](CHANGELOG.md)
 ![C++](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus)
 ![Qt](https://img.shields.io/badge/Qt-6%20Quick-41CD52?logo=qt)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Android-lightgrey)
@@ -22,7 +22,8 @@ chacun montrant ce qu'il y a autour de lui. morfDesktop ne connaît aucun fabric
 
 Chaque carte ne propose que ce que l'équipement sait faire, et prend la hauteur de son contenu :
 interrupteur, luminosité, blanc et couleur d'une lampe, consigne d'un chauffage, température et
-humidité d'une sonde, dernière image, mouvements et batterie d'une caméra.
+humidité d'une sonde, dernière image, mouvements et batterie d'une caméra. Les scènes et ambiances d'une lampe sont
+dans une liste déroulante.
 
 Les capteurs et les caméras portent une pastille :
 
@@ -37,6 +38,8 @@ Les capteurs et les caméras portent une pastille :
 
 Au premier lancement, choisir en haut la pièce à afficher ; le terminal s'en souvient. Si la
 découverte ne passe pas sur ce réseau, saisir l'adresse de morfIoT dans les réglages (⚙).
+Au lancement, le dernier morfIoT qui a répondu est essayé tout de suite ; une animation montre
+la recherche tant que rien ne répond.
 
 ```sh
 morfdesktop --fullscreen
@@ -57,7 +60,10 @@ Sous MSYS2 : `pacman -S mingw-w64-ucrt-x86_64-qt6-declarative`. Sous Debian :
 
 ## Android
 
-L'APK (arm64, Android 9 et plus) se construit sous Ubuntu, y compris WSL :
+Chaque release propose l'APK (arm64, Android 9 et plus), construit par la CI : le télécharger sur
+le téléphone et accepter l'installation depuis cette source. Il se construit aussi sous Ubuntu, y
+compris WSL, signé alors avec une clé de test (incompatible avec celui des releases : désinstaller
+avant de passer de l'un à l'autre) :
 
 ```bash
 sudo apt install openjdk-17-jdk-headless python3-venv ninja-build cmake unzip

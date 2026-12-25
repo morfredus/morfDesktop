@@ -43,13 +43,23 @@ ApplicationWindow {
         }
     }
 
-    Label {
+    // Tant que rien ne repond, une animation montre que l'application cherche.
+    ColumnLayout {
         anchors.centerIn: parent
         width: parent.width - 48
-        horizontalAlignment: Text.AlignHCenter
-        wrapMode: Text.Wrap
+        spacing: 16
         visible: cards.count === 0
-        text: backend.connected ? qsTr("Aucun équipement dans cette pièce.") : backend.status
+        BusyIndicator {
+            Layout.alignment: Qt.AlignHCenter
+            running: visible
+            visible: !backend.connected
+        }
+        Label {
+            Layout.fillWidth: true
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
+            text: backend.connected ? qsTr("Aucun équipement dans cette pièce.") : backend.status
+        }
     }
 
     // Flow plutot que grille : chaque carte a la hauteur de son contenu.

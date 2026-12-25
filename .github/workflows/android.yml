@@ -1,0 +1,56 @@
+# Construit l'APK arm64 et le joint a la release publiee. Lance a la main sans etiquette, il
+# se contente de construire (artefact du run). Ecrit a la main : hors du generateur morfTools.
+name: Android APK
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release a completer (vide : construire seulement)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      KEY_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+      MORF_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - name: Refuser de publier un APK sans la cle
+        if: env.TAG != '' && env.KEY_B64 == ''
+        run: |
+          echo "::error::Secrets de signature absents : lancer scripts/android/make-release-key.sh"
+          exit 1
+      - name: Outils Android
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -qq -y ninja-build
+          bash scripts/android/setup-wsl.sh
+      - name: APK
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          if [ -n "$KEY_B64" ]; then
+            printf %s "$KEY_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            export MORF_KEYSTORE="$RUNNER_TEMP/release.keystore"
+          fi
+          bash scripts/android/build-apk.sh "$PWD/morfDesktop-$(cat VERSION)-android-arm64.apk"
+      - name: Joindre a la release
+        if: env.TAG != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" morfDesktop-*-android-arm64.apk --clobber
+      - uses: actions/upload-artifact@v4
+        if: env.TAG == ''
+        with:
+          name: apk
+          path: morfDesktop-*-android-arm64.apk

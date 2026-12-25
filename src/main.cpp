@@ -17,6 +17,12 @@
 #include <QTimer>
 
 int main(int argc, char** argv) {
+#ifdef Q_OS_ANDROID
+    // Pas de programmes graphiques gardes sur le disque : relus au lancement suivant, ils ont
+    // donne un affichage illisible (GPU PowerVR du Pixel 10 Pro). Les recompiler coute peu.
+    qputenv("QSG_RHI_DISABLE_DISK_CACHE", "1");
+    qputenv("QT_DISABLE_SHADER_DISK_CACHE", "1");
+#endif
     QGuiApplication app(argc, argv);
     app.setOrganizationName(QStringLiteral("morfredus"));
     app.setApplicationName(QStringLiteral("morfDesktop"));

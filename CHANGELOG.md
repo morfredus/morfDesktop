@@ -3,6 +3,25 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [semantic versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-25
+
+### Added
+
+- Scenes and ambiances of a light, in a drop-down list.
+- A busy indicator while morfIoT is being searched.
+- Android APK built by CI and attached to each release.
+
+### Changed
+
+- The last morfIoT that answered is remembered and tried at once; discovery still replaces it.
+
+## [0.3.4] - 2026-12-25
+
+### Fixed
+
+- Unreadable display on a Pixel 10 Pro (PowerVR GPU) after a relaunch: the Android app no longer
+  keeps compiled GPU programs on disk.
+
 ## [0.3.3] - 2026-12-25
 
 ### Fixed

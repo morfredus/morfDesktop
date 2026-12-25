@@ -22,6 +22,9 @@ Backend::Backend(quint16 beaconPort, QObject* parent)
     QSettings s;
     m_room = s.value("room").toString();
     m_address = s.value("address").toString();
+    // Dernier morfIoT qui a repondu : essaye tout de suite, sans attendre son annonce. La
+    // premiere annonce entendue le remplace (le serveur a pu changer d'adresse).
+    m_discovered = s.value("last_url").toString();
     m_status = tr("Recherche de morfIoT...");
 
     if (beaconPort != 0) {
@@ -54,10 +57,10 @@ void Backend::onHeartbeat(const QByteArray& datagram, const QString& fromIp) {
     const QString url = QStringLiteral("http://%1:%2").arg(ip).arg(port);
     // Garder le premier morfIoT entendu tant qu'il parle : passer de l'un a
     // l'autre a chaque annonce ferait clignoter la liste.
-    if (!m_discovered.isEmpty() && url != m_discovered
+    if (!m_discovered.isEmpty() && url != m_discovered && m_heard.isValid()
         && m_heard.secsTo(QDateTime::currentDateTime()) < 40)
         return;
-    const bool first = m_discovered != url;
+    const bool first = m_discovered != url || !m_heard.isValid();
     m_discovered = url;
     m_heard = QDateTime::currentDateTime();
     if (first)
@@ -106,7 +109,7 @@ void Backend::refresh() {
     QNetworkRequest req{QUrl(base + "/api/v1/devices")};
     req.setTransferTimeout(4000);
     QNetworkReply* reply = m_nam->get(req);
-    connect(reply, &QNetworkReply::finished, this, [this, reply]() {
+    connect(reply, &QNetworkReply::finished, this, [this, reply, base]() {
         reply->deleteLater();
         m_reading = false;
         const QJsonDocument doc = QJsonDocument::fromJson(reply->readAll());
@@ -114,6 +117,8 @@ void Backend::refresh() {
             setStatus(tr("morfIoT injoignable"), false);
             return;
         }
+        if (m_address.isEmpty() && QSettings().value("last_url").toString() != base)
+            QSettings().setValue("last_url", base);
         apply(doc.object().value("devices").toArray());
         if (!m_connected)
             setStatus(QString(), true);

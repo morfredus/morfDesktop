@@ -2,7 +2,7 @@
 
 *Read in another language: **English** (this document) · [Français](README.fr.md).*
 
-[![Version](https://img.shields.io/badge/version-0.3.3-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.4.0-blue)](CHANGELOG.md)
 ![C++](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus)
 ![Qt](https://img.shields.io/badge/Qt-6%20Quick-41CD52?logo=qt)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Android-lightgrey)
@@ -21,7 +21,8 @@ by its `iot_control` capability.
 
 Each card only offers what the device can do, and is as tall as its content: switch, brightness,
 white and colour of a lamp, heating setpoint, temperature and humidity of a probe, latest image,
-motion count and battery of a camera.
+motion count and battery of a camera. The scenes and ambiances of a light are in a drop-down
+list.
 
 Sensors and cameras carry a status dot:
 
@@ -36,6 +37,8 @@ Sensors and cameras carry a status dot:
 
 Pick the room at the top; the terminal remembers it. If discovery does not reach this network,
 type the morfIoT address in the settings (⚙).
+At launch, the last morfIoT that answered is tried at once; an animation shows the search while
+nothing answers.
 
 ```sh
 morfdesktop --fullscreen
@@ -53,7 +56,9 @@ ctest --test-dir build-mingw
 
 ## Android
 
-The APK (arm64, Android 9 and later) is built on Ubuntu, WSL included:
+Each release carries the APK (arm64, Android 9 and later), built by CI: download it on the phone
+and allow the install from that source. It also builds on Ubuntu, WSL included, signed there with a
+test key (not compatible with the released one: uninstall before switching from one to the other):
 
 ```bash
 sudo apt install openjdk-17-jdk-headless python3-venv ninja-build cmake unzip
