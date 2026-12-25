@@ -45,6 +45,10 @@ public:
     void setAddress(const QString& address);
 
     Q_INVOKABLE void refresh();
+    // Le direct d'une camera se lit dans le navigateur : Qt Quick n'a pas de WebRTC.
+    Q_INVOKABLE QString liveUrl(const QString& ref) const {
+        return baseUrl() + "/live.html#" + ref;
+    }
     Q_INVOKABLE void command(const QString& ref, const QString& capability, const QVariant& value);
 
     // Exposee pour les tests : traite un datagramme morfBeacon.

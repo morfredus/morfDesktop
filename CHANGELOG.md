@@ -3,6 +3,13 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [semantic versioning](https://semver.org/).
 
+## [0.5.0] - 2026-12-25
+
+### Added
+
+- Cameras: refresh button, choice between the latest image and the latest event image, image time.
+- A "Direct" button opening the live view of morfIoT (0.7.0) in the browser.
+
 ## [0.4.0] - 2026-12-25
 
 ### Added

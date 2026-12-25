@@ -2,7 +2,7 @@
 
 *Lire dans une autre langue : [English](README.md) · **Français** (ce document).*
 
-[![Version](https://img.shields.io/badge/version-0.4.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.5.0-blue)](CHANGELOG.md)
 ![C++](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus)
 ![Qt](https://img.shields.io/badge/Qt-6%20Quick-41CD52?logo=qt)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Android-lightgrey)
@@ -22,7 +22,9 @@ chacun montrant ce qu'il y a autour de lui. morfDesktop ne connaît aucun fabric
 
 Chaque carte ne propose que ce que l'équipement sait faire, et prend la hauteur de son contenu :
 interrupteur, luminosité, blanc et couleur d'une lampe, consigne d'un chauffage, température et
-humidité d'une sonde, dernière image, mouvements et batterie d'une caméra. Les scènes et ambiances d'une lampe sont
+humidité d'une sonde, dernière image, mouvements et batterie d'une caméra. Pour une caméra, on peut
+actualiser l'image, choisir entre la dernière et celle du dernier événement, et ouvrir le direct
+dans le navigateur. Les scènes et ambiances d'une lampe sont
 dans une liste déroulante.
 
 Les capteurs et les caméras portent une pastille :

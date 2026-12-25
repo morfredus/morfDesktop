@@ -161,6 +161,15 @@ Pane {
             }
             Button { text: qsTr("Auto"); onClicked: card.send("thermostat", null) }
         }
+        // Au choix quand elles different : la derniere image ou celle du dernier evenement.
+        ComboBox {
+            id: which
+            visible: card.has("camera") && card.state_.event_image_time !== undefined
+                     && card.state_.event_image_time !== card.state_.image_time
+            Layout.fillWidth: true
+            model: [qsTr("Dernière image"), qsTr("Dernier événement")]
+            Accessible.name: qsTr("Image affichée pour %1").arg(card.device.name || "")
+        }
         // Derniere vignette d'une camera. L'adresse est signee et peut changer a chaque lecture :
         // ne recharger que lorsque l'image elle-meme est plus recente.
         Image {
@@ -170,11 +179,31 @@ Pane {
             Layout.preferredHeight: implicitWidth > 0 ? width * implicitHeight / implicitWidth : 0
             fillMode: Image.PreserveAspectFit
             asynchronous: true
-            property var stamp: card.state_.image_time
-            function load() { source = card.state_.image || "" }
+            readonly property bool onEvent: which.visible && which.currentIndex === 1
+            property var stamp: onEvent ? card.state_.event_image_time : card.state_.image_time
+            function load() { source = (onEvent ? card.state_.event_image : card.state_.image) || "" }
             onStampChanged: load()
             Component.onCompleted: load()
             Accessible.name: qsTr("Dernière image de %1").arg(card.device.name || "")
+        }
+        Label {
+            visible: card.has("camera") && stampText !== ""
+            readonly property var at: which.visible && which.currentIndex === 1
+                                      ? card.state_.event_image_time : card.state_.image_time
+            readonly property string stampText: at ? new Date(at * 1000).toLocaleString(Qt.locale(), Locale.ShortFormat) : ""
+            text: qsTr("Image du %1").arg(stampText)
+            opacity: 0.7
+        }
+        RowLayout {
+            visible: card.has("camera")
+            Button {
+                text: qsTr("Actualiser l'image")
+                onClicked: card.send("refresh", true)
+            }
+            Button {
+                text: qsTr("Direct")
+                onClicked: Qt.openUrlExternally(backend.liveUrl(card.device.ref))
+            }
         }
         Label {
             visible: card.has("camera") && card.state_.motion_count !== undefined

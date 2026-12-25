@@ -2,7 +2,7 @@
 
 *Read in another language: **English** (this document) · [Français](README.fr.md).*
 
-[![Version](https://img.shields.io/badge/version-0.4.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.5.0-blue)](CHANGELOG.md)
 ![C++](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus)
 ![Qt](https://img.shields.io/badge/Qt-6%20Quick-41CD52?logo=qt)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Android-lightgrey)
@@ -21,7 +21,8 @@ by its `iot_control` capability.
 
 Each card only offers what the device can do, and is as tall as its content: switch, brightness,
 white and colour of a lamp, heating setpoint, temperature and humidity of a probe, latest image,
-motion count and battery of a camera. The scenes and ambiances of a light are in a drop-down
+motion count and battery of a camera. For a camera, you can refresh the image, pick the latest one
+or the latest event one, and open the live view in the browser. The scenes and ambiances of a light are in a drop-down
 list.
 
 Sensors and cameras carry a status dot:
