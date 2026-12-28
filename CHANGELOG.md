@@ -3,6 +3,12 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [semantic versioning](https://semver.org/).
 
+## [0.6.0] - 2026-12-29
+
+### Added
+
+- The application version, shown at the bottom of the settings dialog on every platform.
+
 ## [0.5.0] - 2026-12-25
 
 ### Added

@@ -134,6 +134,13 @@ ApplicationWindow {
                 placeholderText: "192.168.1.10:8796"
                 inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
             }
+            // Ici plutot que dans le titre : Android n'a pas de barre de titre.
+            Label {
+                Layout.alignment: Qt.AlignHCenter
+                Layout.topMargin: 12
+                opacity: 0.6
+                text: "morfDesktop " + Qt.application.version
+            }
         }
     }
 }
